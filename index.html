@@ -576,6 +576,17 @@
   #details .det__table th { padding: 8px 16px 8px 0; text-align: left; font-weight: 500; color: var(--color-10); border-bottom: 1px dashed var(--color-5); vertical-align: middle; }
   #details .det__table td { padding: 8px 0; font-weight: 600; border-bottom: 1px dashed var(--color-5); vertical-align: middle; }
   #details .det__copy-cell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  #details .det__qr-card {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 18px 22px;
+    border: 2px dashed var(--color-3);
+    border-radius: var(--radius-3);
+    background: var(--color-6);
+    text-align: center;
+  }
+  #details .det__qr-card img { width: 176px; height: 176px; object-fit: contain; }
   #details .det__actions { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 899.98px) {
     #details .det__row { grid-template-columns: 1fr; row-gap: 20px; }
@@ -1012,6 +1023,11 @@
               </tr>
             </tbody>
           </table>
+          <div class="det__qr-card">
+            <span class="m-text-4" style="color:var(--color-10)">Scan to Pay · ₹3,500 Advance</span>
+            <img src="assets/upi-qr.png" alt="UPI QR code for rajkumarvishwakarma1689-2@okhdfcbank (Mahima Enterprises)" width="176" height="176">
+            <span class="m-text-2" style="color:var(--color-10)">PhonePe · Google Pay · Paytm</span>
+          </div>
           <div class="det__actions">
             <a class="m-btn" href="https://wa.me/919696774201?text=Har%20Har%20Mahadev!%20Here%20is%20my%20%E2%82%B93%2C500%20advance%20payment%20screenshot%20for%20Kashi%20Moksha%20Yatra." target="_blank" rel="noopener noreferrer">Share Screenshot on WhatsApp</a>
             <a class="m-btn-secondary" href="tel:+919696774201">Call +91 9696774201</a>
