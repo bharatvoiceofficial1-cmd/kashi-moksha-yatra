@@ -2,5 +2,5 @@ services:
   - type: web
     name: kashi-moksha-yatra
     runtime: static
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    buildCommand: ""
+    staticPublishPath: .
