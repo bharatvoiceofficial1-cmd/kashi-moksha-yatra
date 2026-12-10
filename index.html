@@ -378,13 +378,13 @@
 
   /* Itinerary (#itinerary) */
   #itinerary { padding: clamp(56px, 9vh, 100px) var(--space-1); border-top: 1px dashed var(--color-5); }
+  #itinerary .itin__pin { display: grid; gap: clamp(20px, 3vh, 36px); }
   #itinerary .itin__top {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: 20px;
-    margin-bottom: clamp(24px, 4vh, 40px);
   }
   #itinerary .itin__intro { display: grid; gap: 12px; max-width: 58ch; }
   #itinerary .itin__controls { display: flex; align-items: center; gap: 10px; }
@@ -410,8 +410,47 @@
   #itinerary .itin__name { font-family: var(--font-1); font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; line-height: 1; text-transform: uppercase; }
   #itinerary .itin__items li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px dashed var(--color-5); }
   #itinerary .itin__items li span:last-child { white-space: nowrap; color: var(--color-10); font-weight: 600; }
+
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    html[data-itin-live] #itinerary { padding-block: 0; }
+    html[data-itin-live] #itinerary .itin-pin-room { view-timeline: --itin-t1 block; view-timeline-inset: 0; }
+    html[data-itin-live] #itinerary .itin__pin {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+      align-content: center;
+      padding-top: 64px;
+      overflow: hidden;
+    }
+    html[data-itin-live] #itinerary .itin-pin-room-space { height: var(--itin-d, 0px); }
+    html[data-itin-live] #itinerary .itin__track {
+      overflow: visible;
+      width: max-content;
+      scroll-snap-type: none;
+      padding-bottom: 0;
+      animation-name: itin-track-slide;
+      animation-timeline: --itin-t1;
+      animation-range: contain 0% contain 100%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+    html[data-itin-live] #itinerary .itin__photo img {
+      width: 114%;
+      max-width: none;
+      margin-left: -7%;
+      animation-name: itin-photo-drift;
+      animation-timeline: --itin-t1;
+      animation-range: contain 0% contain 100%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+    @keyframes itin-track-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--itin-d, 0px)) 0px; } }
+    @keyframes itin-photo-drift { 0% { translate: 5% 0px; } 100% { translate: 0px 0px; } }
+  }
+
   @media (max-width: 899.98px) {
-    #itinerary .itin__controls { display: none; }
+    #itinerary .itin__controls,
+    #itinerary .itin-pin-room-space { display: none; }
     #itinerary .itin__track {
       display: grid;
       grid-template-columns: 1fr;
@@ -795,23 +834,25 @@
 
   <!-- 4-Day Schedule Overview (#itinerary) -->
   <section id="itinerary">
-    <div class="itin__top">
-      <div class="itin__intro">
-        <h2 class="m-text-3">Four days in eternal Kashi</h2>
-        <p class="m-text">Day-by-day schedule from Kashi Vishwanath Jyotirlinga and evening Ganga Aarti to Subah-e-Banaras, Sarnath, and Namo Ghat.</p>
-      </div>
-      <div class="itin__controls" aria-label="Itinerary slider controls">
-        <button class="m-icon" type="button" id="itin-prev" aria-label="Previous itinerary card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <span class="itin__counter" id="itin-counter" aria-live="polite">1 / 5</span>
-        <button class="m-icon" type="button" id="itin-next" aria-label="Next itinerary card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
+    <div class="itin-pin-room">
+      <div class="itin__pin">
+        <div class="itin__top">
+          <div class="itin__intro">
+            <h2 class="m-text-3">Four days in eternal Kashi</h2>
+            <p class="m-text">Day-by-day schedule from Kashi Vishwanath Jyotirlinga and evening Ganga Aarti to Subah-e-Banaras, Sarnath, and Namo Ghat.</p>
+          </div>
+          <div class="itin__controls" aria-label="Itinerary slider controls">
+            <button class="m-icon" type="button" id="itin-prev" aria-label="Previous itinerary card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="itin__counter" id="itin-counter" aria-live="polite">1 / 5</span>
+            <button class="m-icon" type="button" id="itin-next" aria-label="Next itinerary card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
 
-    <div class="itin__track" id="itin-track">
+        <div class="itin__track" id="itin-track">
       <article class="itin__card">
         <figure class="itin__photo m-frame"><img src="assets/day1-vishwanath.jpg" alt="Golden spires of Kashi Vishwanath Temple in Varanasi in warm morning light" width="750" height="1000"></figure>
         <h3 class="itin__name">Day 01 · Shiva</h3>
@@ -857,6 +898,9 @@
           <li><span>Group Coordinator Support</span><span>All 4 Days</span></li>
         </ul>
       </article>
+        </div>
+      </div>
+      <div class="itin-pin-room-space" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -1191,21 +1235,59 @@
     window.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
   }
 
-  /* Desktop Itinerary Previous / Next Controls */
+  /* Desktop Itinerary Scroll-Driven Motion + Previous / Next Controls */
+  const itinSec = document.getElementById('itinerary');
+  const itinPin = itinSec?.querySelector('.itin__pin');
   const track = document.getElementById('itin-track');
   const prevBtn = document.getElementById('itin-prev');
   const nextBtn = document.getElementById('itin-next');
   const counter = document.getElementById('itin-counter');
-  if (track && prevBtn && nextBtn && counter) {
+  const itinLive = matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()');
+  if (itinLive) document.documentElement.setAttribute('data-itin-live', '');
+
+  if (itinSec && itinPin && track && prevBtn && nextBtn && counter) {
     const cards = [...track.querySelectorAll('.itin__card')];
+    const measureItin = () => {
+      if (!itinLive || !matchMedia('(min-width: 900px)').matches) {
+        itinSec.style.removeProperty('--itin-d');
+        return;
+      }
+      const dist = Math.max(0, track.scrollWidth - itinPin.clientWidth);
+      itinSec.style.setProperty('--itin-d', `${dist}px`);
+    };
+    measureItin();
+    window.addEventListener('resize', measureItin, { passive: true });
+    window.addEventListener('load', measureItin);
+
     const getStep = () => (cards[0]?.offsetWidth || 320) + 24;
     const updateCounter = () => {
-      const idx = Math.min(cards.length, Math.max(1, Math.round(track.scrollLeft / getStep()) + 1));
-      counter.textContent = `${idx} / ${cards.length}`;
+      if (itinLive && matchMedia('(min-width: 900px)').matches) {
+        const dist = parseFloat(itinSec.style.getPropertyValue('--itin-d')) || 1;
+        const rect = itinSec.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, -rect.top / dist));
+        const idx = Math.min(cards.length, Math.max(1, Math.round(progress * (cards.length - 1)) + 1));
+        counter.textContent = `${idx} / ${cards.length}`;
+      } else {
+        const idx = Math.min(cards.length, Math.max(1, Math.round(track.scrollLeft / getStep()) + 1));
+        counter.textContent = `${idx} / ${cards.length}`;
+      }
     };
-    prevBtn.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
-    nextBtn.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
+    const jumpCard = (dir) => {
+      if (itinLive && matchMedia('(min-width: 900px)').matches) {
+        const dist = parseFloat(itinSec.style.getPropertyValue('--itin-d')) || 0;
+        const secTop = itinSec.getBoundingClientRect().top + window.scrollY;
+        const current = Math.min(cards.length - 1, Math.max(0, Math.round((Math.max(0, window.scrollY - secTop) / (dist || 1)) * (cards.length - 1))));
+        const nextIdx = Math.min(cards.length - 1, Math.max(0, current + dir));
+        const targetY = secTop + (nextIdx / (cards.length - 1)) * dist;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: dir * getStep(), behavior: 'smooth' });
+      }
+    };
+    prevBtn.addEventListener('click', () => jumpCard(-1));
+    nextBtn.addEventListener('click', () => jumpCard(1));
     track.addEventListener('scroll', updateCounter, { passive: true });
+    window.addEventListener('scroll', updateCounter, { passive: true });
   }
 
   /* Route Highlights Scrollytelling (IntersectionObserver + Day Jump) */
