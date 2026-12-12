@@ -613,46 +613,128 @@ section[id] { scroll-margin-top: 84px; }
 #details { border-top: 1px solid var(--border); }
 .details-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  align-items: stretch;
 }
-.details-col-left { grid-column: 1 / span 6; display: grid; gap: 16px; }
-.details-col-right { grid-column: 7 / span 6; display: grid; gap: 16px; }
-.info-card {
-  background: var(--bg-card);
+.details-warm-panel {
+  background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: clamp(20px, 3vw, 28px);
+  overflow: hidden;
   display: grid;
-  gap: 14px;
+  grid-template-rows: auto 1fr;
 }
-.info-card h3 { font-family: var(--font-display); font-size: 24px; }
-.check-list { display: grid; gap: 8px; font-size: 15px; }
+.details-warm-photo { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-card); }
+.details-warm-photo img { width: 100%; height: 100%; object-fit: cover; }
+.details-warm-body { padding: clamp(20px, 3vw, 28px); display: grid; gap: 18px; align-content: start; }
+.details-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(20, 18, 16, 0.06);
+  border-radius: var(--radius-sm);
+  width: max-content;
+  max-width: 100%;
+}
+.details-tab {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.details-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: #ffffff;
+}
+.details-pane[hidden] { display: none; }
+.check-list { display: grid; gap: 11px; font-size: 15px; }
 .check-list li { display: flex; gap: 10px; align-items: flex-start; }
-.check-dot { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); margin-top: 8px; }
-.check-dot.is-muted { background: var(--ink-muted); }
+.check-svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--accent-dark); }
+.check-svg.is-muted { color: var(--ink-muted); }
 
-.bank-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-.bank-table th { text-align: left; color: var(--ink-muted); font-weight: 500; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
-.bank-table td { font-weight: 700; padding: 9px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
-.copy-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.qr-box {
+.checkout-ticket {
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  border-top: 4px solid var(--accent);
+  padding: clamp(22px, 3.2vw, 32px);
+  display: grid;
+  gap: 18px;
+  align-content: space-between;
+}
+.checkout-ticket .t-kicker { color: #fdba74; }
+.checkout-ticket h3 { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 30px); color: #ffffff; margin-top: 4px; }
+.checkout-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e7ded7;
+}
+.checkout-steps span {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.qr-stage {
   display: grid;
   justify-items: center;
   gap: 8px;
   padding: 16px;
-  border: 2px dashed var(--accent);
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   text-align: center;
 }
-.qr-box img { width: 168px; height: 168px; object-fit: contain; }
+.qr-frame {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 10px;
+}
+.qr-frame img { width: 156px; height: 156px; object-fit: contain; }
+.bank-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bank-table th { text-align: left; color: #cbbeb5; font-weight: 500; padding: 9px 12px 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.bank-table td { color: #ffffff; font-weight: 700; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); overflow-wrap: anywhere; }
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.checkout-ticket .copy-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fdba74;
+}
+@media (hover: hover) {
+  .checkout-ticket .copy-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+}
 .booking-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); border-color: #ffffff; }
+}
 
 @media (max-width: 899.98px) {
   .details-grid { grid-template-columns: 1fr; }
-  .details-col-left, .details-col-right { grid-column: 1; }
 }
 
 /* FAQ (#faq) */
@@ -1109,67 +1191,80 @@ textarea.field { resize: vertical; }
     </div>
 
     <div class="details-grid">
-      <div class="details-col-left">
-        <div class="info-card">
-          <h3>Package Mein Shamil (Includes)</h3>
-          <ul class="check-list">
-            <li><span class="check-dot" aria-hidden="true"></span><span>Chune gaye package ke hisaab se hotel stay</span></li>
-            <li><span class="check-dot" aria-hidden="true"></span><span>Kashi Vishwanath darshan mein poori madad</span></li>
-            <li><span class="check-dot" aria-hidden="true"></span><span>Dashashwamedh Ghat par Ganga Aarti darshan</span></li>
-            <li><span class="check-dot" aria-hidden="true"></span><span>Karyakram ke anusaar sabhi 10 sthanon ki yatra</span></li>
-            <li><span class="check-dot" aria-hidden="true"></span><span>Group gadi, driver kharch, fuel aur toll tax</span></li>
-            <li><span class="check-dot" aria-hidden="true"></span><span>Trip coordinator ka poora sahyog</span></li>
-          </ul>
+      <div class="details-warm-panel" data-reveal>
+        <div class="details-warm-photo">
+          <img src="assets/pkg-swarved.jpg" alt="Swarved Mahamandir Varanasi" width="900" height="506">
         </div>
+        <div class="details-warm-body">
+          <div class="details-tabs" role="tablist" aria-label="Package Inclusions and Exclusions">
+            <button class="details-tab" type="button" role="tab" aria-selected="true" aria-controls="pane-includes" id="tab-includes">Shamil Hai (Includes)</button>
+            <button class="details-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-excludes" id="tab-excludes">Alag Se Hoga (Excludes)</button>
+          </div>
 
-        <div class="info-card">
-          <h3>Alag Se Hoga (Excludes)</h3>
-          <ul class="check-list">
-            <li><span class="check-dot is-muted" aria-hidden="true"></span><span>Mandir entry ticket ya special darshan fee</span></li>
-            <li><span class="check-dot is-muted" aria-hidden="true"></span><span>Ganga ji mein naav (boat ride) ka kiraya</span></li>
-            <li><span class="check-dot is-muted" aria-hidden="true"></span><span>Plan mein na likha gaya khana-peena</span></li>
-            <li><span class="check-dot is-muted" aria-hidden="true"></span><span>Apna personal kharch aur extra gadi</span></li>
-            <li><span class="check-dot is-muted" aria-hidden="true"></span><span>Varanasi aane aur wapas jaane ka ticket</span></li>
-          </ul>
+          <div class="details-pane" id="pane-includes" role="tabpanel" aria-labelledby="tab-includes">
+            <ul class="check-list">
+              <li><svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Chune gaye package ke hisaab se comfortable hotel stay</span></li>
+              <li><svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Kashi Vishwanath darshan mein poori madad</span></li>
+              <li><svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Dashashwamedh Ghat par Ganga Aarti darshan</span></li>
+              <li><svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Karyakram ke anusaar sabhi 10 sthanon ki yatra</span></li>
+              <li><svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Group gadi, driver kharch, fuel aur toll tax</span></li>
+              <li><svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Trip coordinator ka poora sahyog</span></li>
+            </ul>
+          </div>
+
+          <div class="details-pane" id="pane-excludes" role="tabpanel" aria-labelledby="tab-excludes" hidden>
+            <ul class="check-list">
+              <li><svg class="check-svg is-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Mandir entry ticket ya special darshan fee</span></li>
+              <li><svg class="check-svg is-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ganga ji mein naav (boat ride) ka kiraya</span></li>
+              <li><svg class="check-svg is-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Plan mein na likha gaya khana-peena</span></li>
+              <li><svg class="check-svg is-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Apna personal kharch aur extra gadi</span></li>
+              <li><svg class="check-svg is-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Varanasi aane aur wapas jaane ka ticket</span></li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div class="details-col-right">
-        <div class="info-card">
+      <div class="checkout-ticket" data-reveal>
+        <div>
           <span class="t-kicker">3 Aasaan Steps Mein Booking</span>
           <h3>Scan &amp; Pay · ₹3,500 Advance</h3>
-          <p class="t-muted" style="font-size:14.5px">1. ₹3,500 prati vyakti advance bhejein → 2. Payment screenshot WhatsApp karein → 3. Booking confirmation paayein.</p>
-
-          <div class="qr-box">
-            <span class="t-kicker">Scan To Pay (PhonePe · GPay · Paytm)</span>
-            <img src="assets/upi-qr.png" alt="UPI QR code rajkumarvishwakarma1689-2@okhdfcbank" width="168" height="168">
-            <span style="font-size:13px;font-weight:600;color:var(--ink-muted)">Mahima Enterprises · UPI Verified</span>
+          <div class="checkout-steps" style="margin-top:10px">
+            <span>01. ₹3,500 Advance</span>
+            <span>02. WhatsApp Screenshot</span>
+            <span>03. Seat Confirm</span>
           </div>
+        </div>
 
-          <table class="bank-table">
-            <caption class="sr-only">Bank aur UPI ki jaankari</caption>
-            <tbody>
-              <tr><th scope="row">Account Name</th><td>MAHIMA ENTERPRISES</td></tr>
-              <tr><th scope="row">Bank Name</th><td>UCO BANK</td></tr>
-              <tr>
-                <th scope="row">Account No.</th>
-                <td><div class="copy-row"><span>33900210000779</span><button class="copy-btn" type="button" data-copy="33900210000779">Copy</button></div></td>
-              </tr>
-              <tr>
-                <th scope="row">IFSC Code</th>
-                <td><div class="copy-row"><span>UCBA0003390</span><button class="copy-btn" type="button" data-copy="UCBA0003390">Copy</button></div></td>
-              </tr>
-              <tr>
-                <th scope="row">UPI ID</th>
-                <td><div class="copy-row"><span>rajkumarvishwakarma1689-2@okhdfcbank</span><button class="copy-btn" type="button" data-copy="rajkumarvishwakarma1689-2@okhdfcbank">Copy</button></div></td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="booking-actions">
-            <a class="btn-primary" href="https://wa.me/919696774201?text=Har%20Har%20Mahadev!%20Main%20apna%20%E2%82%B93%2C500%20advance%20payment%20screenshot%20bhej%20raha%20hoon." target="_blank" rel="noopener noreferrer">Screenshot WhatsApp Karein</a>
-            <a class="btn-outline" href="https://wa.me/917607802924?text=Har%20Har%20Mahadev!%20Mujhe%20Kashi%20Moksha%20Yatra%20book%20karni%20hai." target="_blank" rel="noopener noreferrer">WhatsApp +91 7607802924</a>
+        <div class="qr-stage">
+          <div class="qr-frame">
+            <img src="assets/upi-qr.png" alt="UPI QR code rajkumarvishwakarma1689-2@okhdfcbank" width="156" height="156">
           </div>
+          <span style="font-size:13px;font-weight:600;color:#e7ded7">PhonePe · Google Pay · Paytm — Mahima Enterprises</span>
+        </div>
+
+        <table class="bank-table">
+          <caption class="sr-only">Bank aur UPI ki jaankari</caption>
+          <tbody>
+            <tr><th scope="row">Account Name</th><td>MAHIMA ENTERPRISES</td></tr>
+            <tr><th scope="row">Bank Name</th><td>UCO BANK</td></tr>
+            <tr>
+              <th scope="row">Account No.</th>
+              <td><div class="copy-row"><span>33900210000779</span><button class="copy-btn" type="button" data-copy="33900210000779">Copy</button></div></td>
+            </tr>
+            <tr>
+              <th scope="row">IFSC Code</th>
+              <td><div class="copy-row"><span>UCBA0003390</span><button class="copy-btn" type="button" data-copy="UCBA0003390">Copy</button></div></td>
+            </tr>
+            <tr>
+              <th scope="row">UPI ID</th>
+              <td><div class="copy-row"><span>rajkumarvishwakarma1689-2@okhdfcbank</span><button class="copy-btn" type="button" data-copy="rajkumarvishwakarma1689-2@okhdfcbank">Copy</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="booking-actions">
+          <a class="btn-primary" href="https://wa.me/919696774201?text=Har%20Har%20Mahadev!%20Main%20apna%20%E2%82%B93%2C500%20advance%20payment%20screenshot%20bhej%20raha%20hoon." target="_blank" rel="noopener noreferrer">Screenshot WhatsApp Karein</a>
+          <a class="btn-outline-light" href="https://wa.me/917607802924?text=Har%20Har%20Mahadev!%20Mujhe%20Kashi%20Moksha%20Yatra%20book%20karni%20hai." target="_blank" rel="noopener noreferrer">WhatsApp +91 7607802924</a>
         </div>
       </div>
     </div>
@@ -1301,7 +1396,7 @@ textarea.field { resize: vertical; }
   window.addEventListener('scroll', updateBar, { passive: true });
   updateBar();
 
-  const revealTargets = document.querySelectorAll('.intro-band, .itin-card, .price-card, .info-card, .dep-item, .faq-item');
+  const revealTargets = document.querySelectorAll('[data-reveal], .intro-band, .itin-card, .price-card, .dep-item, .faq-item');
   revealTargets.forEach((el, i) => {
     el.setAttribute('data-reveal', '');
     el.style.setProperty('--d', String(i % 4));
@@ -1382,6 +1477,17 @@ textarea.field { resize: vertical; }
       }
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
       msgField?.focus();
+    });
+  });
+
+  /* Details Includes/Excludes Tabs */
+  const detTabs = [...document.querySelectorAll('#details .details-tab')];
+  const detPanes = [...document.querySelectorAll('#details .details-pane')];
+  detTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('aria-controls');
+      detTabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      detPanes.forEach(p => { p.hidden = p.id !== targetId; });
     });
   });
 
