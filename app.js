@@ -1,4 +1,20 @@
 (() => {
+  /* Auto-cycling hero location reel on index.html */
+  const reel = document.getElementById('hero-reel');
+  const reelLabel = document.getElementById('hero-reel-label');
+  if (reel) {
+    const imgs = [...reel.querySelectorAll('img')];
+    let idx = 0;
+    if (imgs.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        imgs[idx].classList.remove('is-on');
+        idx = (idx + 1) % imgs.length;
+        imgs[idx].classList.add('is-on');
+        if (reelLabel) reelLabel.textContent = imgs[idx].getAttribute('data-label') || '';
+      }, 3400);
+    }
+  }
+
   /* Mobile cobalt menu sheet */
   const menuBtn = document.querySelector('#nav .nav-menu');
   const closeBtn = document.querySelector('#nav .nav-close');
