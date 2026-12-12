@@ -40,14 +40,14 @@
 }
 
 :root {
-  --color-1: #e6e6e2;
+  --color-1: #fff8f1;
   --color-2: #121212;
   --color-3: #2b48e0;
   --color-4: #f8cc2e;
-  --color-5: #f25c1f;
+  --color-5: #ea580c;
   --color-6: #ffffff;
-  --color-7: #d2d2cc;
-  --color-8: #4a4a46;
+  --color-7: #ffedd5;
+  --color-8: #574c44;
   --font-1: "Playpen Sans", "Arial Black", Arial, sans-serif;
   --font-2: "Host Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-3: "Playwrite US Modern", "Segoe Script", cursive;
@@ -173,11 +173,14 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .m-link:focus-visible .m-link__line { stroke-dashoffset: 0; }
 
 .m-sticker {
-  --m-sticker-shape: polygon(3% 5%, 19% 2%, 35% 4%, 52% 0%, 70% 3%, 88% 1%, 98% 7%, 96% 26%, 100% 45%, 97% 63%, 99% 82%, 95% 98%, 75% 96%, 55% 100%, 36% 97%, 17% 99%, 2% 96%, 4% 76%, 0% 57%, 3% 38%, 1% 20%);
-  position: relative; display: block; padding: 8px;
-  background: var(--color-6); clip-path: var(--m-sticker-shape);
+  position: relative; display: block; padding: 6px;
+  background: var(--color-6);
+  border: 1.5px solid var(--color-2);
+  border-radius: 16px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
 }
-.m-sticker img { width: 100%; height: 100%; object-fit: cover; clip-path: var(--m-sticker-shape); }
+.m-sticker img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
 
 .m-surface { background: var(--color-6); color: var(--color-2); border-radius: 16px; }
 .m-tape { display: inline-block; padding: 7px 14px 8px; background: var(--color-6); color: var(--color-2); clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%); }
@@ -261,8 +264,8 @@ textarea.m-field { min-height: 110px; padding: 12px 16px; resize: vertical; }
 }
 #process .pr-hero-frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
   transform: rotate(-2deg);
   box-shadow: var(--shadow-1);
   animation: hero-float 6s ease-in-out infinite;
@@ -306,7 +309,7 @@ textarea.m-field { min-height: 110px; padding: 12px 16px; resize: vertical; }
 #process .pr-step:nth-child(2) .pr-num { background: var(--color-4); color: var(--color-2); }
 #process .pr-step:nth-child(3) .pr-num { background: var(--color-5); color: var(--color-6); }
 #process .pr-step:nth-child(4) .pr-num { background: var(--color-3); color: var(--color-6); }
-#process .pr-photo { aspect-ratio: 4 / 3; transform: rotate(-2.5deg); }
+#process .pr-photo { aspect-ratio: 1 / 1; transform: rotate(-2.5deg); }
 #process .pr-step:nth-child(even) .pr-photo { transform: rotate(2.5deg); }
 @media (max-width: 899px) {
   #process .pr-track { grid-template-columns: minmax(0, 1fr); }
@@ -318,7 +321,7 @@ textarea.m-field { min-height: 110px; padding: 12px 16px; resize: vertical; }
 #crew .cw-title svg { width: 72%; height: 14px; margin-top: 6px; fill: none; stroke: var(--color-5); stroke-width: 4; stroke-linecap: round; }
 #crew .cw-wall { position: relative; height: clamp(540px, 52vw, 700px); }
 #crew .cw-item { position: absolute; left: var(--cw-x); top: var(--cw-y); width: var(--cw-w); transform: rotate(var(--cw-r)); }
-#crew .cw-item .m-sticker { aspect-ratio: 3 / 4; }
+#crew .cw-item .m-sticker { aspect-ratio: 1 / 1; }
 #crew .cw-item .m-tape { position: absolute; left: 8%; bottom: -14px; max-width: 92%; transform: rotate(-3deg); box-shadow: var(--shadow-1); }
 #crew .cw-item:nth-child(even) .m-tape { left: auto; right: 6%; transform: rotate(3deg); }
 #crew .cw-item .m-tape .m-text-5 { display: block; color: var(--color-8); }
@@ -342,7 +345,7 @@ textarea.m-field { min-height: 110px; padding: 12px 16px; resize: vertical; }
 }
 #heavy .hv-item .hv-num { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--color-2); border-radius: 50%; font-size: 18px; }
 #heavy .hv-item[data-active] { background: var(--color-4); transform: rotate(-1deg); }
-#heavy .hv-frame { position: sticky; top: 92px; justify-self: center; width: min(100%, 540px); aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: var(--color-7); }
+#heavy .hv-frame { position: sticky; top: 92px; justify-self: center; width: min(100%, 500px); aspect-ratio: 1 / 1; border-radius: 20px; border: 1.5px solid var(--color-2); overflow: hidden; background: var(--color-7); }
 #heavy .hv-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s ease; }
 @media (max-width: 899px) {
   #heavy .hv-head, #heavy .hv-stage { grid-template-columns: minmax(0, 1fr); }
@@ -416,7 +419,7 @@ textarea.m-field { min-height: 110px; padding: 12px 16px; resize: vertical; }
 #contact .ct-tapes .m-tape:nth-child(odd) { transform: rotate(-2deg); }
 #contact .ct-tapes .m-tape:nth-child(even) { transform: rotate(1.5deg); margin-left: 6%; }
 #contact .ct-tapes a { text-decoration: none; }
-#contact .ct-photo { grid-area: photo; align-self: start; aspect-ratio: 4 / 3; transform: rotate(3deg); }
+#contact .ct-photo { grid-area: photo; align-self: start; aspect-ratio: 1 / 1; max-width: 440px; transform: rotate(3deg); }
 @media (max-width: 899px) {
   #contact { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "photo" "tapes"; }
 }
