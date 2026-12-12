@@ -72,12 +72,21 @@
       e.preventDefault();
       if (!payForm.checkValidity()) { payForm.reportValidity(); return; }
       const name = payForm.querySelector('[name="name"]')?.value || '';
+      const contact = payForm.querySelector('[name="contact"]')?.value || '';
       const pkg = pkgSelect?.value || '';
       const batch = batchSelect?.value || '';
-      const seats = payForm.querySelector('[name="seats"]')?.value || '1';
+      const seats = Math.max(1, Number(payForm.querySelector('[name="seats"]')?.value || 1));
+      const advance = (seats * 3500).toLocaleString('en-IN');
+      const waText = encodeURIComponent(
+        `Har Har Mahadev! Main Kashi Moksha Yatra book karna chahta hoon.\nNaam: ${name}\nContact: ${contact}\nPackage: ${pkg}\nBatch: ${batch}\nSeats: ${seats}\nAdvance: ₹${advance} (₹3,500 per person)`
+      );
       if (status) {
         status.hidden = false;
-        status.innerHTML = `Har Har Mahadev, <strong>${name}</strong>! Click WhatsApp below to send your <strong>${pkg}</strong> (${batch}, ${seats} seat) ₹3,500 advance screenshot.`;
+        status.innerHTML = `<p>Har Har Mahadev, <strong>${name}</strong>! Total advance: <strong>₹${advance}</strong> (${seats} × ₹3,500). Neeche click karke apni details WhatsApp par bhejein:</p>
+        <a class="m-btn-2" href="https://wa.me/919696774201?text=${waText}" target="_blank" rel="noopener noreferrer" style="justify-self:start">
+          <span class="m-btn-2__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.72A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.95 1.02 1.05-3.85-.27-.43A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.8-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.37.18-1.51-.08-.14-.29-.22-.61-.38z"/></svg></span>
+          <span>Send Booking on WhatsApp</span>
+        </a>`;
       }
     });
   }
